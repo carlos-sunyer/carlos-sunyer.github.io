@@ -13,12 +13,16 @@ Sitio estatico (HTML/CSS plano) para GitHub Pages.
 - `blog.html`: indice del blog, mismo formato que `writing.html` (titulo en
   castellano + traduccion).
 - `blog/`: un HTML por post (`lang="es"`), con rutas relativas `../`.
-- `gallery.html`: galeria de fotos, con el lightbox en un `<script>` al final.
+- `gallery.html`: dos pestanas, Photography y Books I find interesting
+  (`gallery.html#books`). Pestanas y visor de fotos en un `<script>` al final.
 - `css/style.css`: unica hoja de estilos, compartida por todas las paginas.
 - `files/`: PDFs (cv.pdf). Nombres en minusculas y sin espacios.
 - `photos/`: imagenes optimizadas para web (JPG, <=2000 px de lado largo). Los
   originales en alta resolucion van en `photos/originals/`, excluida del repo.
 
+- `photos/gallery/`: fotos grandes (visor); `photos/gallery/small/`: las mismas
+  a 900 px de ancho (1200 la panoramica), para la cuadricula y los moviles.
+- `photos/books/`: portadas de libros, <=400 px de ancho.
 - `photos/blog/`: imagenes de los posts, con el slug del post como prefijo.
 
 La nav es identica en todas las paginas (incluidos los posts de `blog/`). Al
@@ -39,6 +43,17 @@ Copiar un bloque `<article class="paper">...</article>` en la seccion
 correspondiente de `index.html`, editar titulo, coautores y enlaces, y hacer
 commit + push. Para una entrada nueva en `writing.html`, mismo bloque mas la
 linea de traduccion si el titulo esta en castellano.
+
+## Anadir un libro a la galeria
+
+Guardar la portada en `photos/books/<slug>.jpg` (<=400 px de ancho) y copiar un
+bloque `<li>...</li>` de la lista `.books` de `gallery.html`, con el ancho y alto
+de la imagen. `lang="es"` si el titulo esta en castellano.
+
+## Anadir una foto a la galeria
+
+Guardar la grande y la ligera con el mismo nombre y anadir un `<a class="shot">`
+a una fila `.row`. `--r` es ancho / alto; el pie del visor es el `alt`.
 
 ## Anadir un post
 
