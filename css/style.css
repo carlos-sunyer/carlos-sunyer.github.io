@@ -218,30 +218,6 @@ details p {
 }
 
 /* ===== Gallery ===== */
-/* la pestana de libros es mas corta: reserva el hueco de la barra de scroll
-   para que la pagina no salte al cambiar */
-html:has(.tabs) { scrollbar-gutter: stable; }
-
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.75rem;
-  margin: -0.25rem 0 1.5rem;
-  font-size: 1.15rem;
-}
-
-.tabs a {
-  color: #5b646e;
-  text-decoration: none;
-  padding: 0.4rem 0;
-  border-bottom: 2px solid transparent;
-}
-
-.tabs a:hover { color: var(--accent); }
-.tabs a[aria-current] { color: #183b68; border-bottom-color: #183b68; }
-
-[data-panel][hidden] { display: none; }
-
 /* las fotos se salen de la columna de texto, hasta 1120 px */
 .photos {
   display: grid;
@@ -277,32 +253,6 @@ html:has(.tabs) { scrollbar-gutter: stable; }
 
 .shot:hover::after { background-color: rgba(15, 18, 22, 0.08); }
 .shot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-/* --- libros --- */
-.books {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 2.25rem 1.75rem;
-}
-
-/* portadas de distinta proporcion apoyadas en la misma linea */
-.cover { aspect-ratio: 2 / 3; display: flex; align-items: flex-end; }
-
-.cover img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  display: block;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px rgba(15, 18, 22, 0.1), 0 3px 8px rgba(15, 18, 22, 0.16);
-}
-
-.book-title { margin: 0.75rem 0 0; font-size: 1rem; line-height: 1.35; }
-.book-author { margin: 0.1rem 0 0; font-size: 0.9rem; color: #5b646e; }
 
 /* --- visor --- */
 #viewer {
@@ -442,25 +392,15 @@ html:has(.tabs) { scrollbar-gutter: stable; }
   h3 { font-size: 1.25rem; margin-top: 2rem; }
   .post-header h1 { font-size: 1.6rem; }
 
-  /* galeria: una foto por fila, dos libros por fila, flechas del visor abajo */
+  /* galeria: una foto por fila, flechas del visor abajo */
   .row { flex-direction: column; }
   .shot { flex: none; }
-
-  .books {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 1.25rem;
-  }
 
   #viewer[open] { grid-template: minmax(0, 1fr) auto auto / 1fr 1fr; }
   #viewer .frame { grid-area: 1 / 1 / 2 / 3; margin-top: 3.5rem; }
   #viewer .info { grid-area: 2 / 1 / 3 / 3; justify-content: space-between; }
   #viewer .prev { grid-area: 3 / 1; height: 3.5rem; }
   #viewer .next { grid-area: 3 / 2; height: 3.5rem; }
-}
-
-/* las dos pestanas en una sola linea tambien en moviles estrechos */
-@media (max-width: 400px) {
-  .tabs { font-size: 1rem; gap: 0 1.1rem; }
 }
 
 /* ===== Footer ===== */
